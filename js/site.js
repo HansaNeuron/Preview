@@ -59,8 +59,35 @@
   burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 
+  /* ─── Gallery columns ─────────────────────────────────────
+     Plain flex columns (no CSS multi-column: Safari mis-places items in later
+     columns, which delayed their fade-in and lazy loading). Items go into the
+     shortest column in reading order: 3 columns on desktop, 2 up to 860px. */
+  const gallery = $('.gallery');
+  if (gallery) {
+    const items = $$('[data-i]', gallery).sort((a, b) => a.dataset.i - b.dataset.i);
+    const mq = matchMedia('(max-width: 860px)');
+    let current = 0;
+    const layout = () => {
+      const n = mq.matches ? 2 : 3;
+      if (n === current) return;
+      current = n;
+      const cols = Array.from({ length: n }, () => Object.assign(document.createElement('div'), { className: 'gcol' }));
+      const h = new Array(n).fill(0);
+      items.forEach(el => {
+        const ar = parseFloat(el.dataset.ar) || (el.offsetHeight / Math.max(el.offsetWidth, 1)) || .5;
+        const k = h.indexOf(Math.min(...h));
+        cols[k].appendChild(el);
+        h[k] += ar + .06;
+      });
+      gallery.replaceChildren(...cols);
+    };
+    layout();
+    if (mq.addEventListener) mq.addEventListener('change', layout); else mq.addListener(layout);
+  }
+
   /* ─── Gallery lightbox ───────────────────────────────────── */
-  const tiles = $$('.tile button');
+  const tiles = $$('.tile[data-i]').sort((a, b) => a.dataset.i - b.dataset.i).map(f => $('button', f));
   const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
   let idx = 0;
   const show = i => {

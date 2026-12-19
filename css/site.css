@@ -634,9 +634,9 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   .band { aspect-ratio: auto; }
   .band img { aspect-ratio: 16 / 10; }
   .logo-grid { gap: .7rem; }
-  .gallery { display: block; columns: 2; column-gap: 1rem; }
-  .gcol { display: contents; }
-  .gallery .tile, .gallery .tile-quote { margin: 0 0 1rem !important; break-inside: avoid; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .gcol { gap: 1rem; }
+
   .press-row > .label { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
@@ -677,8 +677,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   .press-track span { font-size: 1.15rem; }
 
   /* Gallery: two-up, like a feed; captions show in the photo viewer */
-  .gallery { columns: 2; column-gap: .7rem; }
-  .gallery .tile, .gallery .tile-quote { margin: 0 0 .7rem !important; border-radius: 1.1rem; }
+  .gallery, .gcol { gap: .7rem; }
+  .gallery .tile, .gallery .tile-quote { border-radius: 1.1rem; }
   .tile figcaption span { display: none; }
   .tile figcaption { left: auto; right: .5rem; bottom: .5rem; }
   .tile figcaption i { opacity: .92; transform: none; width: 30px; height: 30px; font-size: .8rem; }
